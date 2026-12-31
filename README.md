@@ -1,16 +1,43 @@
-# React + Vite
+# Alena World
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Alena World](https://alena15world.ru/) — личный дневник и две интерактивные
+открытки. React и Vite собирают статический сайт. Записи, права авторов и
+админка остаются в WordPress. Для навигации используется HashRouter.
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Нужны Node.js 24 и npm. В корне проекта выполните `npm ci`.
 
-## React Compiler
+| Команда | Что произойдёт |
+| --- | --- |
+| `npm run dev` | Откроется сайт с подключением к настоящему WordPress |
+| `node tests/preview-author.mjs` | Запустится локальный дневник с тестовыми данными по адресу http://127.0.0.1:5194/ |
+| `npm run lint` | ESLint проверит код |
+| `node --test tests/author.test.js` | Выполнятся тесты входа, прав и сохранения записей |
+| `npm run build` | Vite соберёт статические файлы в `dist/` |
+| `npm run preview` | Откроется собранная версия сайта |
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+**Обычный режим разработки и собранный сайт работают с реальными записями.**
+Для пробной публикации и правки используйте тестовый дневник. Данные для
+входа видны вверху страницы. Записи хранятся в памяти до остановки процесса.
 
-## Expanding the ESLint configuration
+## Устройство сайта
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- [Маршруты](src/App.jsx) связывают главную, дневник, открытки и редактор.
+  Публичные адреса сайта и сервисов собраны в [links.js](src/links.js).
+- [Дневник](src/components/Diary/Notebook.jsx) открывается по `#/articles`.
+  Листок с рисунком — часть сайта. Остальные записи загружаются через
+  [REST API](src/store/diaryApi.js) из рубрики 2 в WordPress.
+- [Открытки](src/components/Postcard/Postcard.jsx) доступны по `#/birthday`
+  и `#/new-year`. [Рисунки](src/components/Illustration/paint.js) создаются
+  на Canvas. Общие стили и темы находятся в [flowers.css](src/flowers.css).
+- В [меню «За сценой»](src/components/Footer/Footer.jsx) есть вход в дневник,
+  переход в админку и в почту. Права на публикацию и правку проверяет WordPress.
+  [Редактор](src/components/ArticleForm/ArticleForm.jsx) сохраняет изменённые
+  поля через [модуль автора](src/store/author.js).
+
+## Проверка изменений
+
+Откройте обе открытки, переключите тему и проверьте меню внизу страницы.
+В дневнике разверните и сверните рисунок, затем откройте запись из списка.
+На тестовом стенде войдите, создайте запись, отредактируйте её и выйдите.
