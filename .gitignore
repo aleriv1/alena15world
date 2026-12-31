@@ -11,10 +11,33 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.ppk
+*.pfx
+*.p12
+*.sql
+*.sql.gz
+*.bak
+backups/
+.ssh/
+id_rsa
+id_ed25519
+__pycache__/
+*.py[cod]
+
+# Local notes and server-only WordPress customizations
+agents-conversation.md
+/wordpress/
+/tests/alternative-login.php
 
 # Editor directories and files
-.vscode/*
-!.vscode/extensions.json
+.vscode/
+.gigaide/
 .idea
 .DS_Store
 *.suo
