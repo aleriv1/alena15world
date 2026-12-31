@@ -1,0 +1,142 @@
+.list,
+.detail {
+  color: var(--ink);
+  font: 400 clamp(17px, 1.65vw, 20px) / 1.6 var(--round);
+  overflow-wrap: anywhere;
+}
+
+.list {
+  max-width: 760px;
+  margin: clamp(42px, 6vw, 78px) auto 0;
+}
+
+.detail {
+  box-sizing: content-box;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: clamp(28px, 5vw, 58px) var(--pad) clamp(40px, 6vw, 76px);
+
+  > p {
+    margin-top: 2em;
+  }
+}
+
+.heading {
+  color: var(--pen);
+  font: 600 clamp(39px, 5vw, 56px) / 1.05 var(--hand);
+  margin: 0 0 0.45em;
+}
+
+.detail .heading {
+  margin: 0.65em 0 0.25em;
+}
+
+.entry {
+  border-top: 1px dashed var(--rule);
+  padding: 1.3em 0 1.5em;
+
+  p {
+    margin: 0;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.3em 1em;
+  flex-wrap: wrap;
+}
+
+.actions > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.date {
+  color: var(--fade);
+  font-size: 0.88em;
+}
+
+.title {
+  margin: 0.08em 0 0.32em;
+  font: 600 clamp(31px, 3.5vw, 40px) / 1.15 var(--hand);
+}
+
+.link,
+.content a {
+  color: var(--pen);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.17em;
+
+  &:is(:hover, :focus-visible) {
+    color: var(--pink);
+    text-decoration-color: currentColor;
+  }
+}
+
+button.link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em 1.2em;
+  border-top: 1px dashed var(--rule);
+  padding: 0.8em 0;
+  color: var(--fade);
+
+  a {
+    padding-block: 0.5em;
+  }
+}
+
+.content {
+  margin-top: 1.5em;
+
+  :is(p, ul, ol, figure, blockquote, pre, table) {
+    margin: 1em 0;
+  }
+
+  :is(h2, h3, h4, h5, h6) {
+    margin: 1em 0 0.3em;
+    color: var(--pen);
+    font: 600 1.75em/1.1 var(--hand);
+  }
+
+  :is(ul, ol) {
+    padding-inline-start: 1.35em;
+    list-style: revert;
+  }
+
+  blockquote {
+    border-left: 3px solid var(--rule);
+    padding-left: 1em;
+  }
+
+  :is(img, video, audio) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    font-size: 0.88em;
+    color: var(--fade);
+  }
+
+  :is(pre, table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
