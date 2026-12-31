@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { HandArrowUpRight } from "../Illustration/HandArrow";
 import { Illustration } from "../Illustration/Illustration";
 import sketch from "../../assets/tram-trolley.png";
 
@@ -62,12 +63,14 @@ export default function Landing({ dark, water, onWater }) {
           </span>
         </span>
         <span className="al-note">
-          <span className="al-hand al-label">Из дневника</span>
+          <span className="al-hand al-label">
+            Из дневника <HandArrowUpRight />
+          </span>
           <strong>Про цветочки на рожках</strong>
           <span>А трамваю, между прочим, тоже бы пошло.</span>
         </span>
         <span className="al-hand al-open">
-          читать <span>↗</span>
+          читать <HandArrowUpRight />
         </span>
       </Link>
     </section>

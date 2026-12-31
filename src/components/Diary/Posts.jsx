@@ -5,6 +5,7 @@ import HandArrow from "../Illustration/HandArrow";
 import { canEdit, canPublish } from "../../store/author";
 import { useSession } from "../../store/session";
 import { useGetPostsQuery, useGetPostQuery } from "../../store/diaryApi";
+import { pageSearch, plainText } from "./postText";
 import styles from "./Posts.module.scss";
 
 const dateFormat = new Intl.DateTimeFormat("ru-RU", { dateStyle: "long" });
@@ -13,17 +14,6 @@ function positiveInt(value) {
   return /^[1-9]\d*$/.test(value) && Number.isSafeInteger(Number(value))
     ? Number(value)
     : null;
-}
-
-function pageSearch(page) {
-  return page > 1 ? "?page=" + page : "";
-}
-
-function plainText(html) {
-  return DOMPurify.sanitize(html || "", {
-    ALLOWED_TAGS: [],
-    RETURN_DOM_FRAGMENT: true,
-  }).textContent.trim();
 }
 
 function PostDate({ date }) {

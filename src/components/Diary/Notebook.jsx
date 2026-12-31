@@ -1,12 +1,12 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import HandArrow, { HandArrowUpRight } from "../Illustration/HandArrow";
+import { DiaryBackArrow, HandArrowUp, HandArrowUpRight } from "../Illustration/HandArrow";
 import { PostList } from "./Posts";
+import DiaryCalendar from "./DiaryCalendar";
 import sketch from "../../assets/tram-trolley.png";
 
 export default function Notebook({ flower, onFlower }) {
   const [unfolded, setUnfolded] = useState(false);
-  const [large, setLarge] = useState(false);
   const photo = useRef(null);
   const close = useRef(null);
 
@@ -19,22 +19,14 @@ export default function Notebook({ flower, onFlower }) {
     <section className="al-diary" aria-label="Дневник">
       <div className="al-tools">
         <Link to="/">
-          <HandArrow />
+          <DiaryBackArrow />
           На главную
         </Link>
         <span className="al-hand">Дневник</span>
-        <button
-          className="al-font"
-          style={{ visibility: unfolded ? "hidden" : "visible" }}
-          aria-pressed={large}
-          onClick={() => setLarge(!large)}
-          aria-label="Крупный текст"
-        >
-          Аа
-        </button>
+        <DiaryCalendar />
       </div>
       <article className="al-paper" hidden={unfolded}>
-        <div className="al-writing" data-big={large}>
+        <div className="al-writing">
           <h1>
             Про цветочки <br />
             на рожках
@@ -88,7 +80,9 @@ export default function Notebook({ flower, onFlower }) {
             id="al-source"
             alt="Весь карандашный рисунок. Слева зелёный трамвай, справа троллейбус с двумя розовыми цветочками на рожках"
           />
-          <span className="al-hand">Свернуть листок ↑</span>
+          <span className="al-hand">
+            Свернуть листок <HandArrowUp />
+          </span>
         </button>
       </div>
       <PostList />

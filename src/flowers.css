@@ -395,6 +395,9 @@ main:focus {
     transform: rotate(-2deg);
     transform-origin: left;
   }
+  .al-page .al-label svg {
+    display: none;
+  }
   .al-page .al-note strong {
     font: 400 clamp(22px, 3cqw, 31px) / 1.24 var(--round);
     margin: 4px 0;
@@ -404,6 +407,9 @@ main:focus {
     color: var(--fade);
   }
   .al-page .al-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     transform: rotate(-5deg);
     color: var(--pen);
   }
@@ -461,14 +467,14 @@ main:focus {
     transform: rotate(-1deg);
   }
   .al-page .al-sign :is(button, a),
-  .al-page .al-tools :is(button, a) {
+  .al-page .al-tools > a {
     min-height: 44px;
     color: var(--pen);
     font: 400 16px var(--round);
     white-space: nowrap;
   }
   .al-page .al-sign :is(button, a):hover,
-  .al-page .al-tools :is(button, a):hover {
+  .al-page .al-tools > a:hover {
     text-decoration: underline;
   }
   .al-page .al-diary {
@@ -479,22 +485,10 @@ main:focus {
     padding: 10px 0 20px;
     gap: 12px;
   }
-  .al-page .al-tools span {
+  .al-page .al-tools > span {
     color: var(--pink);
     transform: rotate(-4deg);
     margin-right: 9%;
-  }
-  .al-page .al-tools .al-font {
-    border: 1px solid var(--rule);
-    transform: rotate(3deg);
-    min-width: 44px;
-    font-size: 20px;
-    text-align: center;
-    border-radius: 52% 47% 62% 43%;
-  }
-  .al-page .al-tools .al-font[aria-pressed="true"] {
-    background: var(--pen);
-    color: var(--bg);
   }
   .al-page .al-paper {
     background:
@@ -524,9 +518,6 @@ main:focus {
     font: 400 clamp(17px, 1.95cqw, 20px) / 1.6 var(--round);
     margin: 12px 0;
   }
-  .al-page .al-writing[data-big="true"] p {
-    font-size: clamp(21px, 2.5cqw, 25px);
-  }
   .al-page .al-photo {
     transform: rotate(4deg);
     padding: 9px 9px 12px;
@@ -539,11 +530,14 @@ main:focus {
   .al-page .al-photo:hover {
     transform: rotate(2deg);
   }
-  .al-page .al-photo .al-hand {
+  .al-page .al-photo .al-hand,
+  .al-page .al-close .al-hand {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 4px;
+  }
+  .al-page .al-photo .al-hand {
     margin: 10px auto 0;
     font-size: clamp(19px, 2.45cqw, 26px);
   }
@@ -717,8 +711,9 @@ main:focus {
     .al-page .al-open {
       display: none;
     }
-    .al-page .al-label::after {
-      content: "  ↗";
+    .al-page .al-label svg {
+      display: inline-block;
+      vertical-align: middle;
     }
     .al-page .al-detail {
       aspect-ratio: 1.04;
@@ -774,7 +769,7 @@ main:focus {
     .al-page .al-tools {
       padding-bottom: 10px;
     }
-    .al-page .al-tools span {
+    .al-page .al-tools > span {
       margin-right: 4%;
     }
   }
@@ -804,7 +799,7 @@ main:focus {
     outline-offset: 3px;
   }
   .al-sign a,
-  .al-tools a {
+  .al-tools > a {
     display: inline-flex;
     align-items: center;
   }

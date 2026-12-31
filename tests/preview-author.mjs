@@ -9,13 +9,16 @@ const user = {
   capabilities: { publish_posts: true, edit_published_posts: true },
 };
 const posts = [
-  { id: 88, title: "Тестовая запись", content: "<p>Два цветочка.</p>", excerpt: "" },
+  { id: 88, date: "2024-01-22T11:00:00", title: "Тестовая запись", content: "<p>Два цветочка.</p>", excerpt: "" },
+  { id: 87, date: "2024-01-22T09:00:00", title: "Утренний трамвай" },
+  { id: 86, date: "2024-01-04T14:00:00", title: "Зимняя прогулка" },
+  { id: 85, date: "2023-10-15T10:00:00", title: "Осенние листья" },
 ];
 
 function view(post) {
-  const entry = { id: post.id, author: user.id, date: "2024-01-22T11:00:00" };
+  const entry = { id: post.id, author: user.id, date: post.date };
   for (const key of ["title", "content", "excerpt"]) {
-    entry[key] = { raw: post[key], rendered: post[key] };
+    entry[key] = { raw: post[key] ?? "", rendered: post[key] ?? "" };
   }
   return entry;
 }
@@ -43,7 +46,7 @@ async function reply(req, res) {
   if (path === "/wp/v2/users/me") return send(user);
   if (path === "/wp/v2/posts") {
     if (!writing) return send(posts.map(view));
-    const post = { ...body, id: 88 + posts.length };
+    const post = { ...body, id: posts[0].id + 1, date: new Date().toISOString() };
     posts.unshift(post);
     return send(view(post), 201);
   }
@@ -53,16 +56,17 @@ async function reply(req, res) {
   send(view(post));
 }
 
+const port = Number(process.argv[2] ?? 5194);
 const server = await createServer({
   configFile: false,
   server: {
     host: "127.0.0.1",
     fs: devFiles,
-    port: 5194,
+    port,
     strictPort: true,
     open: false,
     headers: {
-      "Content-Security-Policy": "connect-src 'self' ws://127.0.0.1:5194",
+      "Content-Security-Policy": `connect-src 'self' ws://127.0.0.1:${port}`,
     },
   },
   plugins: [

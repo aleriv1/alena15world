@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useSession } from "../../store/session";
 import { canPublish } from "../../store/author";
 import { adminUrl } from "../../links";
-import HandArrow from "../Illustration/HandArrow";
+import HandArrow, { HandArrowUpRight } from "../Illustration/HandArrow";
 
 export default function Profile() {
   const { user, logout } = useSession();
@@ -26,7 +26,7 @@ export default function Profile() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Профиль WordPress ↗
+            Профиль WordPress <HandArrowUpRight />
           </a>
           <button className="al-mini" onClick={logout}>
             Выйти из дневника

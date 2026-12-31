@@ -121,6 +121,9 @@
     text-decoration-color: var(--rule);
     text-underline-offset: 4px;
   }
+  .al-page .al-mini {
+    gap: 4px;
+  }
   .al-page .al-mini:hover {
     color: var(--pink);
   }
