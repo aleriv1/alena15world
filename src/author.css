@@ -1,0 +1,193 @@
+@layer flowers {
+  .al-page .al-avatar {
+    flex: none;
+    width: 44px;
+    margin-left: 1cqw;
+    color: var(--pen);
+  }
+  .al-avatar :is(img, span) {
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid var(--pen);
+    border-radius: 48% 52% 47% 53% / 54% 46% 52% 48%;
+    background: var(--tint);
+    object-fit: cover;
+    color: var(--pen);
+    font: 600 26px/30px var(--hand);
+    text-align: center;
+  }
+  .al-avatar svg {
+    position: absolute;
+    right: 0;
+    top: 1px;
+    width: 16px;
+    transform: rotate(12deg);
+  }
+  .al-avatar:is(:hover, [aria-current]) :is(img, span) {
+    border-color: var(--pink);
+  }
+  .al-page .al-avatar + .al-mode {
+    margin-left: 0;
+  }
+  @container (max-width: 680px) {
+    .al-page .al-avatar {
+      margin-left: 0;
+    }
+    .al-page header:has(.al-avatar) {
+      display: grid;
+      grid-template-columns: 1fr 44px 44px;
+      gap: 0;
+      padding: 5px 5% 2px;
+    }
+    .al-page header:has(.al-avatar) .al-logo {
+      justify-self: start;
+    }
+    .al-page header:has(.al-avatar) nav {
+      grid-row: 2;
+      grid-column: 1/-1;
+      margin: 0;
+      width: 100%;
+    }
+  }
+  .al-page .al-author {
+    background:
+      radial-gradient(var(--dots) 0.9px, transparent 1px) 0 0/13px 13px,
+      linear-gradient(158deg, var(--tint2), var(--tint));
+    padding: clamp(24px, 5cqw, 54px) var(--pad);
+    font: 400 18px/1.45 var(--round);
+  }
+  .al-sheet {
+    position: relative;
+    background:
+      linear-gradient(
+        to right,
+        transparent 4%,
+        #e78a9466 4%,
+        #e78a9466 calc(4% + 1px),
+        transparent calc(4% + 1px)
+      ),
+      var(--paper);
+    width: min(100%, 520px);
+    margin: auto;
+    padding: clamp(20px, 4cqw, 32px) 6% clamp(30px, 5cqw, 48px) 8%;
+    box-shadow: 1px 5px 9px #50274915;
+    overflow-wrap: anywhere;
+  }
+  .al-sheet::before {
+    content: "";
+    position: absolute;
+    width: 24%;
+    left: 39%;
+    top: -10px;
+    height: 23px;
+    transform: rotate(3deg);
+    background: repeating-linear-gradient(
+      90deg,
+      #ffdf9acc 0 3px,
+      #f9d793c9 3px 6px
+    );
+  }
+  .al-editor {
+    width: min(100%, 820px);
+  }
+  .al-page .al-sheet h1 {
+    font: 600 clamp(39px, 5.2cqw, 54px) / 1.1 var(--hand);
+    transform: rotate(-2deg);
+    color: var(--pen);
+    margin: 10px 0 16px;
+  }
+  .al-sheet h1 svg {
+    vertical-align: middle;
+    width: 0.75em;
+  }
+  .al-page .al-sheet p,
+  .al-sheet small {
+    color: var(--fade);
+  }
+  .al-sheet small {
+    font-size: 15px;
+  }
+  .al-page .al-back,
+  .al-page .al-mini {
+    color: var(--pen);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .al-page .al-mini,
+  .al-page .al-back:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 4px;
+  }
+  .al-page .al-mini:hover {
+    color: var(--pink);
+  }
+  .al-page .al-status {
+    padding: 44px var(--pad);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    font: 400 18px/1.45 var(--round);
+  }
+  .al-sheet label,
+  .al-help {
+    display: block;
+  }
+  .al-sheet form > label {
+    margin-top: 20px;
+  }
+  .al-password,
+  .al-author-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    margin-top: 12px;
+  }
+  .al-sheet :is(input, textarea) {
+    display: block;
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--pen);
+    color: var(--ink);
+    background: var(--bg);
+    font: 400 17px/1.55 var(--round);
+    padding: 10px;
+    border-radius: 4px 4px 0 0;
+    resize: vertical;
+    margin-top: 4px;
+  }
+  .al-sheet :is(input, textarea):focus {
+    outline: 2px solid var(--pen);
+    outline-offset: 2px;
+  }
+  .al-sheet :is(input, textarea)[aria-invalid="true"] {
+    border-color: var(--pink);
+  }
+  .al-page .al-sheet [role="alert"] {
+    display: block;
+    color: var(--pink);
+    margin-top: 9px;
+    font-size: 16px;
+  }
+  .al-sheet .al-ink:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+  @container (max-width:480px) {
+    .al-sheet {
+      padding-inline: 8% 6%;
+    }
+    .al-page .al-sheet h1 {
+      font-size: clamp(33px, 10cqw, 40px);
+    }
+    .al-page .al-sheet .al-ink {
+      font-size: 16px;
+      padding-inline: 14px;
+    }
+  }
+}
