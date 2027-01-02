@@ -13,6 +13,7 @@ import Notebook from "./components/Diary/Notebook";
 import { PostDetail } from "./components/Diary/Posts";
 import Postcard from "./components/Postcard/Postcard";
 import { Symbols } from "./components/Illustration/Illustration";
+import Meadow from "./components/Illustration/Meadow";
 import SessionProvider from "./components/SignIn/SessionProvider";
 import SignIn from "./components/SignIn/SignIn";
 import Profile from "./components/Profile/Profile";
@@ -93,6 +94,9 @@ function World() {
     <div id="alena-flowers">
       <div className="al-page" data-scene={scene} data-dark={dark}>
         <Symbols />
+        <div className="al-wash" aria-hidden="true">
+          <Meadow winter={scene === "winter"} landing={pathname === "/"} />
+        </div>
         <Header dark={dark} toggleTheme={toggleTheme} />
         <main tabIndex={-1} ref={main}>
           <Routes>

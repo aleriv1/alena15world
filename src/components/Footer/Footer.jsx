@@ -172,10 +172,10 @@ export default function Footer() {
               href={adminUrl}
               target="_blank"
               rel="noopener noreferrer"
-              title="Открыть админку WordPress в новой вкладке"
+              title="Открыть админку в новой вкладке"
               onClick={() => setPanel(null)}
             >
-              Админка WordPress <HandArrowUpRight />
+              Админка <HandArrowUpRight />
             </a>
             <svg
               width="100%"

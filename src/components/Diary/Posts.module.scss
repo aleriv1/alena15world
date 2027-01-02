@@ -12,9 +12,9 @@
 
 .detail {
   box-sizing: content-box;
-  max-width: 720px;
+  width: min(720px, 100% - 2 * var(--pad));
   margin-inline: auto;
-  padding: clamp(28px, 5vw, 58px) var(--pad) clamp(40px, 6vw, 76px);
+  padding: clamp(28px, 5vw, 58px) var(--pad) clamp(82px, 17cqw, 110px);
 
   > p {
     margin-top: 2em;

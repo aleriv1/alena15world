@@ -37,7 +37,8 @@
       display: grid;
       grid-template-columns: 1fr 44px 44px;
       gap: 0;
-      padding: 5px 5% 2px;
+      width: 90%;
+      padding: 5px 0 2px;
     }
     .al-page header:has(.al-avatar) .al-logo {
       justify-self: start;
@@ -50,10 +51,9 @@
     }
   }
   .al-page .al-author {
-    background:
-      radial-gradient(var(--dots) 0.9px, transparent 1px) 0 0/13px 13px,
-      linear-gradient(158deg, var(--tint2), var(--tint));
-    padding: clamp(24px, 5cqw, 54px) var(--pad);
+    width: min(100%, 1100px);
+    margin: auto;
+    padding: clamp(24px, 5cqw, 54px) var(--pad) clamp(72px, 13cqw, 108px);
     font: 400 18px/1.45 var(--round);
   }
   .al-sheet {
@@ -128,6 +128,8 @@
     color: var(--pink);
   }
   .al-page .al-status {
+    width: min(100%, 1100px);
+    margin: auto;
     padding: 44px var(--pad);
     display: flex;
     flex-wrap: wrap;

@@ -14,8 +14,10 @@ main:focus {
 @layer flowers {
   .al-page {
     container-type: inline-size;
-    max-width: 1100px;
-    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    min-height: 100svh;
   }
   #alena-flowers [hidden] {
     display: none !important;
@@ -35,6 +37,10 @@ main:focus {
     --chalk: #fff8fc;
     --line: #c4cdea80;
     --pad: clamp(18px, 5.1cqw, 52px);
+    /* On wide screens reserve the same margin for flowers on both sides. */
+    --gutter: max(var(--pad), 29.5cqw - 235px, 50cqw - 660px);
+    --frame: calc(100% - 2 * var(--gutter));
+    --wash-base: #fff4ec;
     --hand: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
     --round: "Pangolin", "Trebuchet MS", Arial, sans-serif;
     position: relative;
@@ -47,11 +53,10 @@ main:focus {
       16px/1.5 "Trebuchet MS",
       Arial,
       sans-serif;
-    border-radius: 4px;
   }
   .al-page[data-scene="birthday"] {
     --tint: #ffdfeb;
-    --tint2: #fff4d9;
+    --tint2: #ffefcc;
   }
   .al-page[data-scene="winter"] {
     --tint: #e2edfa;
@@ -61,6 +66,7 @@ main:focus {
     --pen: #455890;
     --btn: #376b6d;
     --rule: #bccad9;
+    --wash-base: #f3f5fd;
   }
   .al-page[data-dark="true"] {
     color-scheme: dark;
@@ -77,12 +83,14 @@ main:focus {
     --btn: #d7baff;
     --chalk: #3c2947;
     --line: #d2c8ef30;
+    --wash-base: #362843;
   }
   .al-page[data-dark="true"][data-scene="winter"] {
     --tint: #283859;
     --tint2: #233045;
     --bg: #212a3c;
     --rule: #526583;
+    --wash-base: #252f49;
   }
   .al-page * {
     box-sizing: border-box;
@@ -114,10 +122,72 @@ main:focus {
     align-items: center;
     justify-content: space-between;
   }
+  /* The wash covers the header and the first content row. */
+  .al-wash {
+    grid-area: 1 / 1 / 3;
+    position: relative;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 42% 62% at 75% 48%, var(--tint) 7%, transparent),
+      radial-gradient(ellipse 50% 65% at 17% 56%, var(--tint2) 2%, transparent 97%),
+      linear-gradient(var(--bg) 1%, var(--wash-base) 40%, var(--tint) 145%);
+  }
+  .al-wash::before,
+  .al-wash::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .al-wash::before {
+    background: radial-gradient(var(--dots) 0.85px, transparent 1px) center / 13px 13px;
+    mask-image: linear-gradient(transparent, black min(28%, 250px));
+  }
+  .al-wash::after {
+    inset: auto -10px -1px;
+    height: 18px;
+    background: radial-gradient(
+        ellipse 16px 12px at 50% 100%,
+        var(--bg) 95%,
+        transparent 100%
+      )
+      0 100% / 28px 18px;
+  }
+  .al-meadow {
+    position: absolute;
+    bottom: -5px;
+    left: -0.5%;
+    width: clamp(min(10cqw, 96px), var(--gutter), 340px);
+    opacity: 0.82;
+  }
+  .al-meadow-right {
+    left: auto;
+    right: -0.35%;
+  }
+  .al-page[data-dark="true"] .al-meadow {
+    opacity: 0.64;
+  }
+  .al-page > main {
+    grid-area: 2 / 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .al-page :is(.al-front, .al-card) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: var(--frame);
+    margin-inline: auto;
+  }
   .al-page header {
-    padding: 9px var(--pad) 10px;
-    gap: 12px;
-    min-height: 77px;
+    grid-area: 1 / 1;
+    width: var(--frame);
+    margin-inline: auto;
+    padding-block: 9px 10px;
+    gap: clamp(12px, 1.4cqw, 26px);
+    min-height: clamp(77px, min(6.6cqw, 11svh), 128px);
     position: relative;
   }
   .al-page .al-logo {
@@ -143,7 +213,7 @@ main:focus {
   }
   .al-page header nav {
     justify-content: center;
-    gap: clamp(16px, 3.8cqw, 40px);
+    gap: clamp(16px, 3.8cqw, 46px);
     margin-left: auto;
   }
   .al-page header :is(button, a):not(.al-logo) {
@@ -191,36 +261,11 @@ main:focus {
   .al-page .al-scene {
     position: relative;
     display: grid;
-    grid-template-columns: 51% 49%;
+    flex: 1;
+    grid-template-columns: 52% 48%;
     align-items: center;
-    padding: clamp(13px, 1.9cqw, 20px) 2.4% clamp(18px, 2.8cqw, 30px) 7.3%;
-    min-height: clamp(337px, 42cqw, 448px);
-    background:
-      radial-gradient(ellipse at 68% 63%, var(--tint2), transparent 65%),
-      linear-gradient(149deg, var(--tint2), var(--tint) 63%);
-    isolation: isolate;
-  }
-  .al-page .al-scene::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(var(--dots) 0.85px, transparent 1px);
-    background-size: 13px 13px;
-    z-index: -1;
-  }
-  .al-page .al-scene::after {
-    content: "";
-    position: absolute;
-    left: -10px;
-    right: -10px;
-    height: 13px;
-    bottom: -1px;
-    background: radial-gradient(
-        ellipse 14px 10px at 50% 100%,
-        var(--bg) 95%,
-        transparent 100%
-      )
-      0 0/24px 14px;
+    padding-block: 12px 18px;
+    min-height: clamp(337px, 38cqw, 448px);
   }
   .al-page .al-text {
     position: relative;
@@ -262,6 +307,9 @@ main:focus {
   .al-page .al-text p + p {
     margin-top: 12px;
   }
+  .al-page .al-text p {
+    max-width: 24em;
+  }
   .al-page .al-front .al-text p {
     font-size: clamp(17px, 2.27cqw, 23px);
     line-height: 1.55;
@@ -296,6 +344,8 @@ main:focus {
     position: relative;
     width: 100%;
     min-width: 0;
+    max-width: max(400px, 62svh);
+    justify-self: center;
   }
   .al-page .al-drawing {
     display: block;
@@ -318,12 +368,83 @@ main:focus {
   }
   .al-page .al-post {
     display: grid;
-    grid-template-columns: 21% 1fr auto;
+    grid-template-columns: clamp(120px, 18cqw, min(24svh, 210px)) minmax(0, max-content) auto;
+    justify-content: center;
     align-items: center;
-    gap: clamp(19px, 3cqw, 34px);
-    width: 86%;
-    margin: clamp(18px, 2.5cqw, 25px) auto clamp(23px, 3.4cqw, 35px);
+    gap: clamp(20px, 3cqw, 40px);
+    width: fit-content;
+    max-width: 94%;
+    margin: 12px auto clamp(42px, 5.8svh, 72px);
     text-align: left;
+  }
+  /* Share the actual row boundary with the wash, even when the note wraps. */
+  @supports (grid-template-rows: subgrid) and selector(:has(*)) {
+    .al-page:has(.al-front) {
+      grid-template-rows: auto 1fr auto auto;
+    }
+    .al-page:has(.al-front) > main,
+    .al-page .al-front {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+    }
+    .al-page:has(.al-front) > main {
+      grid-row: 2 / 4;
+    }
+    .al-page .al-front {
+      grid-row: 1 / -1;
+    }
+    .al-page:has(.al-front) > footer {
+      grid-row: 4;
+      min-height: clamp(72px, 9.5svh, 112px);
+    }
+    /* A slightly sloping paper edge, with six varied scallops per repeat. */
+    .al-page:has(.al-front) .al-wash::after {
+      height: calc(15px + 1.1cqw);
+      bottom: calc(-1px - 1.1cqw);
+      transform: skewY(-0.6deg);
+      transform-origin: left bottom;
+      background: var(--bg);
+      mask:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 174 16'%3E%3Cpath d='M0 10Q12 -3 29 9Q41 0 55 11C62 3 78 0 87 10Q100 -2 117 8Q129 0 143 11Q157 -1 174 10V16H0Z'/%3E%3C/svg%3E") repeat-x 0 0 / 174px 16px,
+        linear-gradient(black, black) no-repeat 0 14px / 100% 100%;
+    }
+    .al-page .al-sprig {
+      width: clamp(72px, 0.63 * var(--gutter), 205px);
+      bottom: calc(1cqw - 6px);
+      right: 0;
+    }
+    .al-page .al-front .al-scene {
+      padding-bottom: clamp(46px, 6.6svh, 76px);
+    }
+    .al-page .al-front .al-post {
+      margin-block: 0;
+      padding-bottom: clamp(28px, 4.4svh, 58px);
+    }
+    .al-page .al-cutout {
+      align-self: start;
+      margin-top: clamp(-43px, -2.95cqw, -23px);
+    }
+    .al-page .al-post :is(.al-note, .al-open) {
+      margin-top: clamp(10px, 1.4svh, 18px);
+    }
+    @container (max-width: 610px) {
+      .al-page .al-front .al-scene {
+        padding-bottom: 34px;
+      }
+      .al-page .al-front .al-post {
+        padding-bottom: 20px;
+      }
+      .al-page:has(.al-front) .al-meadow {
+        width: min(14%, 72px);
+      }
+      .al-page:has(.al-front) .al-sprig {
+        width: min(11%, 55px);
+      }
+      .al-page .al-cutout {
+        margin-top: -18px;
+      }
+    }
   }
   .al-page .al-cutout,
   .al-page .al-photo {
@@ -417,9 +538,11 @@ main:focus {
     text-decoration: underline;
   }
   .al-page footer {
-    border-top: 1px dashed var(--rule);
-    margin: 0 var(--pad);
-    padding: 14px 0 16px;
+    grid-area: 3 / 1;
+    width: var(--frame);
+    margin-inline: auto;
+    padding: 12px 0 16px;
+    min-height: clamp(76px, min(7.6cqw, 12svh), 144px);
     flex-wrap: wrap;
     gap: 6px;
     font-size: 13px;
@@ -447,9 +570,7 @@ main:focus {
     line-height: 1.05;
   }
   .al-page .al-card .al-scene {
-    padding-top: 27px;
-    padding-bottom: 38px;
-    min-height: clamp(415px, 49cqw, 547px);
+    min-height: clamp(380px, 42cqw, min(60svh, 500px));
   }
   .al-page .al-card .al-scribble {
     color: var(--pen);
@@ -459,7 +580,8 @@ main:focus {
     margin: -1.6% 0 6px 6%;
   }
   .al-page .al-sign {
-    margin: 24px 6.7% 29px;
+    padding: 12px 0 clamp(38px, 5svh, 58px);
+    min-height: clamp(96px, min(7.7cqw, 13.4svh), 148px);
     gap: 20px;
   }
   .al-page .al-sign span {
@@ -478,8 +600,9 @@ main:focus {
     text-decoration: underline;
   }
   .al-page .al-diary {
-    padding: 3px var(--pad) 31px;
-    background: linear-gradient(160deg, var(--tint2), var(--tint));
+    width: min(100%, 1100px);
+    margin-inline: auto;
+    padding: 3px var(--pad) 65px;
   }
   .al-page .al-tools {
     padding: 10px 0 20px;
@@ -589,17 +712,54 @@ main:focus {
     pointer-events: none;
   }
 
-  @container (min-width:1050px) {
+  @container (min-width: 1050px) {
+    .al-page .al-front .al-scene {
+      min-height: min(50svh, 448px);
+    }
+    .al-page .al-front .al-picture {
+      max-width: max(360px, 55svh);
+    }
+  }
+  @container (min-width: 1400px) {
+    .al-page .al-logo {
+      font-size: min(3.2cqw, 55px);
+    }
+    .al-page header :is(button, a):not(.al-logo),
+    .al-page .al-text p {
+      font-size: min(1.45cqw, 24px);
+    }
+    .al-page .al-front .al-text p {
+      font-size: min(1.7cqw, 28px);
+    }
+    .al-page .al-ink {
+      font-size: min(1.52cqw, 24px);
+    }
+    .al-page .al-card h1 {
+      font-size: min(4.75cqw, 75px);
+    }
+    .al-page .al-card .al-hand {
+      font-size: min(2cqw, 34px);
+    }
+    .al-page .al-sign a,
+    .al-page .al-links {
+      font-size: min(1.2cqw, 19px);
+    }
+    .al-page footer .al-hand {
+      font-size: min(1.65cqw, 26px);
+    }
+  }
+  @container (max-width: 1150px) {
+    .al-page .al-sign {
+      margin-inline: 5%;
+    }
+  }
+  @media (min-width: 1050px) and (max-height: 810px) {
     .al-page .al-scene {
-      padding-left: 9%;
-      padding-right: 7%;
+      padding-block: 6px 10px;
     }
-    .al-page .al-picture {
-      max-width: 520px;
-    }
-    .al-page .al-post {
-      grid-template-columns: 198px 1fr auto;
-      width: 81%;
+    .al-page .al-sign {
+      padding-block: 6px 28px;
+      min-height: 11svh;
     }
   }
   @container (max-width:735px) {
@@ -608,7 +768,7 @@ main:focus {
     }
     .al-page header {
       gap: 6px;
-      padding-inline: 3%;
+      width: 94%;
     }
     .al-page .al-logo {
       font-size: 30px;
@@ -617,19 +777,11 @@ main:focus {
       margin-left: 0;
       width: 36px;
     }
-    .al-page .al-scene {
-      padding-left: 5.7%;
-      grid-template-columns: 52% 48%;
-    }
     .al-page .al-card h1 {
       font-size: 6.1cqw;
     }
     .al-page .al-front h1 {
       font-size: 7.6cqw;
-    }
-    .al-page .al-post {
-      width: 88%;
-      grid-template-columns: 24% 1fr auto;
     }
     .al-page .al-card .al-scribble {
       font-size: 21px;
@@ -643,7 +795,8 @@ main:focus {
       display: grid;
       grid-template-columns: 1fr 44px;
       gap: 0;
-      padding: 5px 5% 2px;
+      width: 90%;
+      padding: 5px 0 2px;
     }
     .al-page .al-logo {
       font-size: 34px;
@@ -670,8 +823,15 @@ main:focus {
     .al-page .al-card .al-scene {
       display: flex;
       flex-direction: column;
+      justify-content: center;
       text-align: center;
-      padding: 25px 5% 20px;
+      padding: 25px 0 14px;
+    }
+    .al-meadow {
+      width: min(19%, 94px);
+    }
+    .al-page .al-diary {
+      padding-bottom: 90px;
     }
     .al-page .al-text {
       padding: 0;
@@ -698,9 +858,10 @@ main:focus {
       padding: 11px 20px 12px;
     }
     .al-page .al-post {
-      grid-template-columns: 30% 1fr;
+      width: 94%;
+      grid-template-columns: 29% 1fr;
       gap: 14px;
-      margin: 17px auto 22px;
+      margin: 17px auto clamp(68px, 18cqw, 94px);
     }
     .al-page .al-note strong {
       font-size: clamp(18px, 4.8cqw, 23px);
@@ -728,12 +889,13 @@ main:focus {
     }
     .al-page footer {
       flex-direction: column;
+      flex-wrap: nowrap;
       gap: 3px;
       padding: 12px 0;
     }
     .al-page .al-card .al-scene {
       padding-top: 27px;
-      padding-bottom: 33px;
+      padding-bottom: 16px;
     }
     .al-page .al-card h1 {
       font-size: clamp(36px, 10.45cqw, 51px);
@@ -747,7 +909,8 @@ main:focus {
       flex-direction: column;
       text-align: center;
       gap: 5px;
-      margin: 15px 6% 6px;
+      margin: 0 6%;
+      padding: 6px 0 22px;
     }
     .al-page .al-paper {
       display: flex;
@@ -810,9 +973,6 @@ main:focus {
     gap: 20px;
     color: var(--pen);
     font: 400 16px/1.35 var(--round);
-  }
-  .al-page footer {
-    padding-block: 8px 10px;
   }
   .al-page footer :is(a, button) {
     display: inline-flex;
@@ -904,6 +1064,9 @@ main:focus {
     }
   }
   @container (max-width:610px) {
+    .al-links {
+      flex-basis: auto;
+    }
     .al-page footer {
       padding-top: 14px;
       gap: 3px;

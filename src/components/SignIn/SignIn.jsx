@@ -37,8 +37,8 @@ export default function SignIn() {
       const denied = [400, 401, 403].includes(error.status);
       setError("root", {
         message: denied
-          ? "Войти не получилось. Проверь почту и пароль от WordPress."
-          : "WordPress не ответил. Попробуй ещё раз.",
+          ? "Войти не получилось. Проверь адрес почты и пароль."
+          : "Не удалось связаться с сайтом. Попробуй ещё раз.",
       });
     }
   }
@@ -55,7 +55,6 @@ export default function SignIn() {
             <use href="#al-blossom" />
           </svg>
         </h1>
-        <p>Почта и пароль от WordPress</p>
         <form onSubmit={handleSubmit(submit)} noValidate>
           <label>
             Электронная почта
